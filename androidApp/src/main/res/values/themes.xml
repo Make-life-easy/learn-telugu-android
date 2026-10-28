@@ -1,11 +1,11 @@
 <resources>
-    <style name="Theme.KmpBase" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.LearnTelugu" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/splash_background</item>
     </style>
 
-    <style name="Theme.KmpBase.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.LearnTelugu.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.KmpBase</item>
+        <item name="postSplashScreenTheme">@style/Theme.LearnTelugu</item>
     </style>
 </resources>

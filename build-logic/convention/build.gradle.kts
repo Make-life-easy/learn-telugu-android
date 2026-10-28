@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.a4b.kmpbase.buildlogic"
+group = "com.learntelugu.buildlogic"
 
 kotlin {
     jvmToolchain(17)
@@ -18,16 +18,16 @@ dependencies {
 gradlePlugin {
     plugins {
         register("kmpLibrary") {
-            id = "kmpbase.kmp.library"
-            implementationClass = "com.a4b.kmpbase.buildlogic.KmpLibraryConventionPlugin"
+            id = "learntelugu.kmp.library"
+            implementationClass = "com.learntelugu.buildlogic.KmpLibraryConventionPlugin"
         }
         register("kmpCompose") {
-            id = "kmpbase.kmp.compose"
-            implementationClass = "com.a4b.kmpbase.buildlogic.KmpComposeConventionPlugin"
+            id = "learntelugu.kmp.compose"
+            implementationClass = "com.learntelugu.buildlogic.KmpComposeConventionPlugin"
         }
         register("kmpFeature") {
-            id = "kmpbase.kmp.feature"
-            implementationClass = "com.a4b.kmpbase.buildlogic.KmpFeatureConventionPlugin"
+            id = "learntelugu.kmp.feature"
+            implementationClass = "com.learntelugu.buildlogic.KmpFeatureConventionPlugin"
         }
     }
 }

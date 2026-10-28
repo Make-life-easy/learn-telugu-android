@@ -7,7 +7,7 @@ plugins {
 }
 
 /**
- * Firebase is opt-in: drop google-services.json (from YOUR Firebase project, package com.a4b.kmpbase)
+ * Firebase is opt-in: drop google-services.json (from YOUR Firebase project, package com.learntelugu)
  * into androidApp/ and the plugins, SDKs and src/firebase sources are switched on. Without it the app
  * builds with no-op telemetry and ships zero Firebase code.
  */
@@ -22,11 +22,11 @@ val keystoreProperties = rootProject.file("keystore.properties").takeIf { it.exi
 }
 
 android {
-    namespace = "com.a4b.kmpbase.android"
+    namespace = "com.learntelugu.android"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.a4b.kmpbase"
+        applicationId = "com.learntelugu"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

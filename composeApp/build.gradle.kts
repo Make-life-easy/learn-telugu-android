@@ -1,7 +1,7 @@
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
 
 plugins {
-    alias(libs.plugins.kmpbase.kmp.compose)
+    alias(libs.plugins.learntelugu.kmp.compose)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.buildkonfig)
 }
@@ -11,7 +11,7 @@ kotlin {
         target.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
-            binaryOption("bundleId", "com.a4b.kmpbase.ComposeApp")
+            binaryOption("bundleId", "com.learntelugu.ComposeApp")
         }
     }
 
@@ -37,7 +37,7 @@ kotlin {
 
 // Environment values. Pick a flavor with -Pbuildkonfig.flavor=prod (default: dev, see gradle.properties).
 buildkonfig {
-    packageName = "com.a4b.kmpbase.config"
+    packageName = "com.learntelugu.config"
     defaultConfigs {
         buildConfigField(STRING, "ENVIRONMENT", "dev")
         buildConfigField(STRING, "BASE_URL", "https://api-dev.example.com/")

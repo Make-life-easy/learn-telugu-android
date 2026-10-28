@@ -1,4 +1,4 @@
-rootProject.name = "KmpBase"
+rootProject.name = "LearnTelugu"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

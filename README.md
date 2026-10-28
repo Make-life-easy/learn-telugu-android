@@ -1,4 +1,4 @@
-# KmpBase
+# LearnTelugu
 
 Kotlin Multiplatform (Android + iOS) starter with Compose Multiplatform. Networking, images, pagination, database, preferences, DI, navigation, logging, permissions, crash reporting, tests and lint are already wired in. You build features on top of it.
 
@@ -22,7 +22,7 @@ No secrets are needed to build.
 
 ## Modules
 ```
-build-logic/        Convention plugins: kmpbase.kmp.library / .kmp.compose / .kmp.feature
+build-logic/        Convention plugins: learntelugu.kmp.library / .kmp.compose / .kmp.feature
 androidApp/         Android application: Application, MainActivity, Chucker, Firebase (opt-in)
 composeApp/         Shared app root: App(), AppNavHost, initKoin, iOS MainViewController
 iosApp/             Xcode project (SwiftUI host)
@@ -57,7 +57,7 @@ R8 is pinned in the root `build.gradle.kts` because AGP 8.13's bundled R8 can't 
 ## Adding a feature
 1. `features/home/build.gradle.kts`:
    ```kotlin
-   plugins { alias(libs.plugins.kmpbase.kmp.feature) }
+   plugins { alias(libs.plugins.learntelugu.kmp.feature) }
    kotlin { sourceSets { commonMain.dependencies { implementation(projects.core.network) } } }
    ```
    The feature plugin adds core:common, core:ui, core:designsystem, Koin, navigation and serialization. Add data modules (network, database, datastore) only when the feature needs them.
@@ -74,7 +74,7 @@ Patterns to use:
 
 ## Firebase (optional)
 Firebase belongs to **this app's own Firebase project**. It is not shared with SMApp.
-1. In the Firebase console, create or select a project. Add an Android app with package `com.a4b.kmpbase`, and an iOS app with bundle id `com.a4b.kmpbase`.
+1. In the Firebase console, create or select a project. Add an Android app with package `com.learntelugu`, and an iOS app with bundle id `com.learntelugu`.
 2. Put `google-services.json` in `androidApp/`. It is gitignored, so CI should inject it.
    - The build then applies the google-services and Crashlytics plugins, adds the Firebase SDKs, and compiles `androidApp/src/firebase/`. That directory overrides the no-op `CrashReporter`, `AnalyticsTracker`, `RemoteConfig` and `PushTokenProvider` with Firebase versions.
    - Without the file, the app ships zero Firebase code.
@@ -87,7 +87,7 @@ Firebase belongs to **this app's own Firebase project**. It is not shared with S
 ## Renaming for a new app
 1. Change `applicationId` and `namespace` in `androidApp/build.gradle.kts`.
 2. Change `PRODUCT_NAME` and `PRODUCT_BUNDLE_IDENTIFIER` in `iosApp/Configuration/Config.xcconfig`.
-3. Change `rootProject.name` in `settings.gradle.kts` and the `com.a4b.kmpbase` prefix in `build-logic/.../ProjectExtensions.kt`.
+3. Change `rootProject.name` in `settings.gradle.kts` and the `com.learntelugu` prefix in `build-logic/.../ProjectExtensions.kt`.
 4. Move source packages with Android Studio's refactor tool.
 5. Replace the placeholder launcher icon, the iOS AppIcon and the colors in `core/designsystem/.../theme/Color.kt`.
 

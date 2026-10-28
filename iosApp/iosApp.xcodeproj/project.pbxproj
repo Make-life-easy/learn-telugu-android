@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D740E8EAC8EC922A59BCD193 /* KmpBase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KmpBase.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D740E8EAC8EC922A59BCD193 /* LearnTelugu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LearnTelugu.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -59,7 +59,7 @@
 		6AAFF0A9FFDE89CBC873E748 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D740E8EAC8EC922A59BCD193 /* KmpBase.app */,
+				D740E8EAC8EC922A59BCD193 /* LearnTelugu.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,7 +87,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = D740E8EAC8EC922A59BCD193 /* KmpBase.app */;
+			productReference = D740E8EAC8EC922A59BCD193 /* LearnTelugu.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

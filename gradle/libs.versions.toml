@@ -190,6 +190,6 @@ firebase-perf = { id = "com.google.firebase.firebase-perf", version.ref = "fireb
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 
 # Convention plugins (build-logic)
-kmpbase-kmp-library = { id = "kmpbase.kmp.library" }
-kmpbase-kmp-compose = { id = "kmpbase.kmp.compose" }
-kmpbase-kmp-feature = { id = "kmpbase.kmp.feature" }
+learntelugu-kmp-library = { id = "learntelugu.kmp.library" }
+learntelugu-kmp-compose = { id = "learntelugu.kmp.compose" }
+learntelugu-kmp-feature = { id = "learntelugu.kmp.feature" }

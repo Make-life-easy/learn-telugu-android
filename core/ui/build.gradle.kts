@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.kmpbase.kmp.compose)
+    alias(libs.plugins.learntelugu.kmp.compose)
 }
 
 kotlin {
