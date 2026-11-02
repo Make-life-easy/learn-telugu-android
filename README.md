@@ -36,7 +36,7 @@ features/           Your feature modules
 ```
 
 ## Library stack
-Versions live in `gradle/libs.versions.toml`. The baseline matches SMApp: Kotlin 2.3.20, CMP 1.10.3, AGP 8.13.2, KSP 2.3.7, Ktor 3.4.2, Koin 4.2.1, Coil 3.4.0, Paging 3.4.2, Room 2.8.4 and DataStore 1.2.1. Kermit, BuildKonfig, moko-permissions and Turbine are added on top.
+Versions live in `gradle/libs.versions.toml`: Kotlin 2.3.20, CMP 1.10.3, AGP 8.13.2, KSP 2.3.7, Ktor 3.4.2, Koin 4.2.1, Coil 3.4.0, Paging 3.4.2, Room 2.8.4 and DataStore 1.2.1. Kermit, BuildKonfig, moko-permissions and Turbine are added on top.
 
 **Catalog-only libraries** are declared but not used by any module yet: Media3/ExoPlayer, Rive, Markdown renderer, YouTube player, Compottie (Lottie), Coil video, moko camera/location/gallery, and Firebase Perf. A catalog entry costs nothing. To use one, add `implementation(libs.xxx)` in the module that needs it.
 
@@ -73,7 +73,7 @@ Patterns to use:
 - **Permissions:** `val pc = rememberPermissionsController()` then `scope.launch { pc.request(Permission.REMOTE_NOTIFICATION) }`.
 
 ## Firebase (optional)
-Firebase belongs to **this app's own Firebase project**. It is not shared with SMApp.
+Firebase belongs to **this app's own Firebase project**.
 1. In the Firebase console, create or select a project. Add an Android app with package `com.learntelugu`, and an iOS app with bundle id `com.learntelugu`.
 2. Put `google-services.json` in `androidApp/`. It is gitignored, so CI should inject it.
    - The build then applies the google-services and Crashlytics plugins, adds the Firebase SDKs, and compiles `androidApp/src/firebase/`. That directory overrides the no-op `CrashReporter`, `AnalyticsTracker`, `RemoteConfig` and `PushTokenProvider` with Firebase versions.

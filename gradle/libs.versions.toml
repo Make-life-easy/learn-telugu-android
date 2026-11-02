@@ -1,4 +1,4 @@
-# Baseline versions mirror SMApp (known-good Kotlin / CMP / KSP / Room / AGP combination).
+# Baseline versions: known-good Kotlin / CMP / KSP / Room / AGP combination.
 # Bump the whole toolchain together in one PR, never a single entry in isolation.
 [versions]
 android-compileSdk = "36"
