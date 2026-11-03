@@ -30,7 +30,7 @@ core/common         AppResult/AppError, AppDispatchers, AppConfig, Kermit logger
 core/network        Ktor HttpClient (OkHttp / Darwin), JSON, auth, timeouts, safeApiCall
 core/database       Room KMP + bundled SQLite, generic CacheDao
 core/datastore      Preferences DataStore + typed AppPreferences
-core/designsystem   AppTheme, spacing, Coil ImageLoader, AppImage, Loading/Error/Empty views, PagingList
+core/designsystem   AppTheme (light/dark colors, Noto fonts), spacing, buttons, QuizOption, Coil ImageLoader, AppImage, Loading/Error/Empty views, PagingList
 core/ui             UiState, AppError.userMessage(), ObserveAsEvents, permissions (moko)
 features/           Your feature modules
 ```

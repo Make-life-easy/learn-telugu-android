@@ -1,5 +1,5 @@
 <resources>
-    <color name="brand_primary">#FFE5622B</color>
-    <color name="splash_background">#FFFFFBF8</color>
-    <color name="launcher_background">#FFE5622B</color>
+    <color name="brand_primary">#FF0288D1</color>
+    <color name="splash_background">#FFF4FAFE</color>
+    <color name="launcher_background">#FF0288D1</color>
 </resources>

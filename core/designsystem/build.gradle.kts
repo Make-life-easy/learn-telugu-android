@@ -16,3 +16,7 @@ kotlin {
         }
     }
 }
+
+compose.resources {
+    packageOfResClass = "com.learntelugu.core.designsystem.resources"
+}

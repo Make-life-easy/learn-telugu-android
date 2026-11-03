@@ -65,3 +65,5 @@ Compose:
     active: true
     allowedCompositionLocals:
       - LocalSpacing
+      - LocalAppColors
+      - LocalScriptTypography
