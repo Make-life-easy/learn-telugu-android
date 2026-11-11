@@ -1,0 +1,61 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <!-- System splash icon: the wizard at 190dp, centered. Android shows only a 192dp circle of this canvas.
+         SplashScreen.kt draws the wizard at the same size and position, so it doesn't move at hand-off. -->
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="49"
+        android:translateY="49">
+        <path
+            android:fillColor="#FF5B4BDB"
+            android:pathData="M100 8L148 98H52L100 8Z" />
+        <path
+            android:fillColor="#FF4636B8"
+            android:pathData="M40 100C80 85.3333 120 85.3333 160 100C120 110.667 80 110.667 40 100Z" />
+        <path
+            android:fillColor="#FFFFC93C"
+            android:pathData="M100 38L104.2 46.6L113.7 48L106.8 54.7L108.4 64.1L100 59.6L91.5 64.1L93.1 54.7L86.2 48L95.7 46.6L100 38Z" />
+        <path
+            android:fillColor="#FFFFD9B8"
+            android:pathData="M100 166C120.987 166 138 148.987 138 128C138 107.013 120.987 90 100 90C79.0132 90 62 107.013 62 128C62 148.987 79.0132 166 100 166Z" />
+        <path
+            android:fillColor="#FFF3F1FA"
+            android:strokeColor="#FFD5D0EE"
+            android:strokeWidth="2"
+            android:pathData="M62 132C62 169.333 74.6667 189.333 100 192C125.333 189.333 138 169.333 138 132C126 145.333 113.333 152 100 152C86.6667 152 74 145.333 62 132Z" />
+        <path
+            android:strokeColor="#FF2B2350"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M80 121C84 115 88 115 92 121" />
+        <path
+            android:strokeColor="#FF2B2350"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M108 121C112 115 116 115 120 121" />
+        <path
+            android:fillColor="#FFFFB3B3"
+            android:fillAlpha="0.7"
+            android:pathData="M77 139C80.3137 139 83 136.314 83 133C83 129.686 80.3137 127 77 127C73.6863 127 71 129.686 71 133C71 136.314 73.6863 139 77 139Z" />
+        <path
+            android:fillColor="#FFFFB3B3"
+            android:fillAlpha="0.7"
+            android:pathData="M123 139C126.314 139 129 136.314 129 133C129 129.686 126.314 127 123 127C119.686 127 117 129.686 117 133C117 136.314 119.686 139 123 139Z" />
+        <path
+            android:fillColor="#FF7A2E3A"
+            android:pathData="M89 137C96.3333 147.667 103.667 147.667 111 137H89Z" />
+        <path
+            android:fillColor="#FFFFC93C"
+            android:pathData="M30 59.6L33.12 66.88L40.4 70L33.12 73.12L30 80.4L26.88 73.12L19.6 70L26.88 66.88L30 59.6Z" />
+        <path
+            android:fillColor="#FFFFC93C"
+            android:pathData="M172 49.2L174.64 55.36L180.8 58L174.64 60.64L172 66.8L169.36 60.64L163.2 58L169.36 55.36L172 49.2Z" />
+        <path
+            android:fillColor="#FFFFC93C"
+            android:pathData="M168 142.8L170.16 147.84L175.2 150L170.16 152.16L168 157.2L165.84 152.16L160.8 150L165.84 147.84L168 142.8Z" />
+    </group>
+</vector>

@@ -12,5 +12,8 @@ kotlin {
             // (and need Info.plist usage strings on iOS) — add them in the feature that needs them.
             api(libs.moko.permissions.notifications)
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.core.ktx)
+        }
     }
 }

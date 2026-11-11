@@ -1,3 +1,4 @@
 <resources>
+    <color name="splash_brand">#FF004B72</color>
     <color name="splash_background">#FF0E1A23</color>
 </resources>

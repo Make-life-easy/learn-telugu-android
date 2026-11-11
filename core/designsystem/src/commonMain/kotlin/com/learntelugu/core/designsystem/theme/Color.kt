@@ -8,6 +8,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 internal val LightAppColors = AppColors(
+    isDark = false,
     streak = Color(0xFFFF6D00),
     correct = Color(0xFF2E7D32),
     correctContainer = Color(0xFFE3F4E4),
@@ -16,6 +17,7 @@ internal val LightAppColors = AppColors(
 )
 
 internal val DarkAppColors = AppColors(
+    isDark = true,
     streak = Color(0xFFFF8A3D),
     correct = Color(0xFF81C784),
     correctContainer = Color(0xFF1E3A21),
@@ -115,6 +117,7 @@ private fun appColorScheme(
 /** App colors with no Material 3 slot. The rest live in `MaterialTheme.colorScheme`. */
 @Immutable
 data class AppColors(
+    val isDark: Boolean,
     val streak: Color,
     val correct: Color,
     val correctContainer: Color,
