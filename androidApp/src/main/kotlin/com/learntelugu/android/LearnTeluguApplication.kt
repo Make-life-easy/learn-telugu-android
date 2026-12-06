@@ -1,6 +1,7 @@
 package com.learntelugu.android
 
 import android.app.Application
+import com.learntelugu.android.auth.authModule
 import com.learntelugu.android.telemetry.telemetryModule
 import com.learntelugu.di.appConfig
 import com.learntelugu.di.initKoin
@@ -14,7 +15,7 @@ class LearnTeluguApplication : Application() {
         // Registration only — no dependency is constructed here.
         initKoin(
             config = appConfig(isDebug = BuildConfig.DEBUG),
-            platformModules = listOf(androidAppModule, telemetryModule()),
+            platformModules = listOf(androidAppModule(CurrentActivity(this)), telemetryModule(), authModule()),
         ) {
             androidContext(this@LearnTeluguApplication)
             if (BuildConfig.DEBUG) androidLogger(Level.INFO)

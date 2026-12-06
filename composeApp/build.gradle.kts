@@ -24,6 +24,7 @@ kotlin {
             implementation(projects.core.designsystem)
             implementation(projects.core.ui)
             // Feature modules: implementation(projects.features.home)
+            implementation(projects.features.auth)
 
             implementation(libs.koin.core)
             implementation(libs.koin.core.coroutines)
@@ -40,7 +41,8 @@ buildkonfig {
     packageName = "com.learntelugu.config"
     defaultConfigs {
         buildConfigField(STRING, "ENVIRONMENT", "dev")
-        buildConfigField(STRING, "BASE_URL", "https://api-dev.example.com/")
+        // Local backend (learn-telugu-backend). Phone or emulator: run `adb reverse tcp:8080 tcp:8080` first.
+        buildConfigField(STRING, "BASE_URL", "http://localhost:8080/")
     }
     defaultConfigs("prod") {
         buildConfigField(STRING, "ENVIRONMENT", "prod")

@@ -5,9 +5,7 @@ import com.learntelugu.core.common.config.AppConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.plugins.auth.Auth
-import io.ktor.client.plugins.auth.providers.BearerTokens
-import io.ktor.client.plugins.auth.providers.bearer
+import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
@@ -39,12 +37,14 @@ fun createHttpClient(
         socketTimeoutMillis = REQUEST_TIMEOUT_MS
     }
 
-    install(Auth) {
-        bearer {
-            loadTokens { tokenProvider.accessToken()?.let { BearerTokens(accessToken = it, refreshToken = null) } }
-            sendWithoutRequest { true }
-        }
-    }
+    // Asks for the token on every request: the provider caches and refreshes it (Firebase ID tokens last 1 hour).
+    install(
+        createClientPlugin("BearerToken") {
+            onRequest { request, _ ->
+                tokenProvider.accessToken()?.let { request.headers[HttpHeaders.Authorization] = "Bearer $it" }
+            }
+        },
+    )
 
     if (config.isDebug) {
         install(Logging) {

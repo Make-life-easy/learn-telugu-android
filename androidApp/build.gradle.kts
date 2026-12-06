@@ -99,5 +99,10 @@ dependencies {
         implementation(libs.firebase.crashlytics)
         implementation(libs.firebase.messaging)
         implementation(libs.firebase.config)
+        implementation(libs.firebase.auth)
+        implementation(libs.androidx.credentials)
+        implementation(libs.androidx.credentials.play.services.auth)
+        implementation(libs.googleid)
+        implementation(libs.kotlinx.coroutines.play.services)
     }
 }

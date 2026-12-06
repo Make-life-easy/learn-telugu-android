@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import com.learntelugu.core.common.log.AppLogger
 import com.learntelugu.core.datastore.AppPreferences
 import com.learntelugu.core.datastore.createPreferencesDataStore
+import com.learntelugu.core.datastore.settings.UserSettingsStore
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -21,4 +22,5 @@ val dataStoreModule: Module = module {
         createPreferencesDataStore(get(PreferencesPath))
     }
     single { AppPreferences(get()) }
+    single { UserSettingsStore(get()) }
 }

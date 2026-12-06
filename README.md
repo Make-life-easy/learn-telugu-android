@@ -72,6 +72,9 @@ Patterns to use:
 - **One-off events:** a `Channel` in the ViewModel, collected with `ObserveAsEvents(vm.events) { ... }`.
 - **Permissions:** `val pc = rememberPermissionsController()` then `scope.launch { pc.request(Permission.REMOTE_NOTIFICATION) }`.
 
+## Sign-in in debug builds
+With `androidApp/google-services.json`, sign-in is Google via Firebase Auth, so run the backend with `AUTH_MODE=firebase` and `FIREBASE_PROJECT_ID`. Each developer's debug SHA-1 must be added in the Firebase console. Without the file, debug builds sign in instantly as a test account with the token `dev:learner`, which works with the backend's `AUTH_MODE=dev`. The dev `BASE_URL` is `http://localhost:8080/`. Run `adb reverse tcp:8080 tcp:8080` after connecting a phone or starting an emulator (add `-s <device>` when several are connected), so the device's localhost reaches the backend on your computer. Plain HTTP is allowed only for localhost, and only in debug builds.
+
 ## Firebase (optional)
 Firebase belongs to **this app's own Firebase project**.
 1. In the Firebase console, create or select a project. Add an Android app with package `com.learntelugu`, and an iOS app with bundle id `com.learntelugu`.
