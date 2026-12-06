@@ -6,6 +6,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.learntelugu.core.ui.effect.ObserveAsEvents
+import com.learntelugu.core.ui.permission.PermissionResult
 import com.learntelugu.core.ui.permission.rememberPermissionsController
 import com.learntelugu.core.ui.permission.request
 import dev.icerock.moko.permissions.Permission
@@ -42,20 +43,22 @@ fun NavGraphBuilder.welcomeScreen(onGetStarted: () -> Unit) {
 fun NavGraphBuilder.setupScreen(onDone: () -> Unit) {
     composable<SetupRoute> {
         val viewModel = koinViewModel<SetupViewModel>()
-        val settings by viewModel.settings.collectAsStateWithLifecycle()
+        val state by viewModel.state.collectAsStateWithLifecycle()
         val permissions = rememberPermissionsController()
         val scope = rememberCoroutineScope()
         ObserveAsEvents(viewModel.done) { onDone() }
         SetupScreen(
-            settings = settings,
+            settings = state.settings,
+            saving = state.saving,
+            error = state.error,
             onLanguageSelect = viewModel::onLanguageSelect,
             onLevelSelect = viewModel::onLevelSelect,
             onReminderChange = viewModel::onReminderChange,
             onStartLearning = {
                 // The daily reminder needs notifications (Android 13+). Setup finishes whatever the answer.
                 scope.launch {
-                    permissions.request(Permission.REMOTE_NOTIFICATION)
-                    viewModel.onStartLearning()
+                    val allowed = permissions.request(Permission.REMOTE_NOTIFICATION) == PermissionResult.Granted
+                    viewModel.onStartLearning(notificationsAllowed = allowed)
                 }
             },
         )

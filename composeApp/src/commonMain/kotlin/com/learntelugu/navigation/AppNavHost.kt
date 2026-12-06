@@ -16,10 +16,10 @@ import com.learntelugu.features.onboarding.welcomeScreen
 import com.learntelugu.features.splash.SplashDestination
 import com.learntelugu.features.splash.SplashRoute
 import com.learntelugu.features.splash.splashScreen
-import com.learntelugu.home.HomePlaceholderScreen
 
 /**
- * First run: Splash → Welcome → Login → Setup → Home. Later launches: Splash → Home.
+ * First run: Splash → Welcome → Login → Setup → Main (tabs). Later launches: Splash → Main.
+ * Sign out from Profile returns to Login.
  * Screens only report what happened; this graph decides where to go next.
  */
 @Composable
@@ -34,7 +34,7 @@ fun AppNavHost(
                     SplashDestination.Welcome -> WelcomeRoute
                     SplashDestination.Login -> LoginRoute
                     SplashDestination.Setup -> SetupRoute
-                    SplashDestination.Home -> HomeRoute
+                    SplashDestination.Home -> MainRoute
                 }
                 navController.navigateClearingBackStack(route)
             },
@@ -44,13 +44,13 @@ fun AppNavHost(
             onSignedIn = { destination ->
                 val route: Any = when (destination) {
                     LoginDestination.Setup -> SetupRoute
-                    LoginDestination.Home -> HomeRoute
+                    LoginDestination.Home -> MainRoute
                 }
                 navController.navigateClearingBackStack(route)
             },
         )
-        setupScreen(onDone = { navController.navigateClearingBackStack(HomeRoute) })
-        composable<HomeRoute> { HomePlaceholderScreen() }
+        setupScreen(onDone = { navController.navigateClearingBackStack(MainRoute) })
+        composable<MainRoute> { MainScreen(onSignedOut = { navController.navigateClearingBackStack(LoginRoute) }) }
     }
 }
 

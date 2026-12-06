@@ -6,6 +6,9 @@ enum class LanguageMode { Hindi, English, Mixed }
 /** Names match the backend's `telugu_level` values (`zero`, `some`). */
 enum class TeluguLevel { Zero, Some }
 
+/** Text-to-speech rate. A phone setting only: the server doesn't store it. */
+enum class VoiceSpeed { Slow, Normal, Fast }
+
 data class ReminderTime(val hour: Int, val minute: Int) {
     val totalMinutes: Int get() = hour * MINUTES_PER_HOUR + minute
 
@@ -34,6 +37,8 @@ data class LearningSettings(
     val languageMode: LanguageMode,
     val teluguLevel: TeluguLevel,
     val reminderTime: ReminderTime,
+    /** The Profile "Push notifications" switch: whether the daily reminder is sent. */
+    val remindersEnabled: Boolean = true,
 ) {
     companion object {
         val Default = LearningSettings(LanguageMode.Mixed, TeluguLevel.Zero, ReminderTime(hour = 20, minute = 0))

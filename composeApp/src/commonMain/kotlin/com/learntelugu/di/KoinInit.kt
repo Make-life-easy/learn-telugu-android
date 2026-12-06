@@ -3,6 +3,7 @@ package com.learntelugu.di
 import com.learntelugu.auth.DevAuthService
 import com.learntelugu.auth.UnavailableAuthService
 import com.learntelugu.config.BuildKonfig
+import com.learntelugu.core.account.di.accountModule
 import com.learntelugu.core.common.auth.AuthService
 import com.learntelugu.core.common.config.AppConfig
 import com.learntelugu.core.common.di.commonModule
@@ -13,6 +14,7 @@ import com.learntelugu.core.network.AuthTokenProvider
 import com.learntelugu.core.network.di.networkModule
 import com.learntelugu.features.auth.authModule
 import com.learntelugu.features.onboarding.onboardingModule
+import com.learntelugu.features.profile.profileModule
 import com.learntelugu.features.splash.splashModule
 import org.koin.core.lazyModules
 import org.koin.core.module.LazyModule
@@ -31,7 +33,7 @@ fun appConfig(isDebug: Boolean) = AppConfig(
  * Feature DI modules, e.g. `lazyModule { viewModelOf(::HomeViewModel) }`.
  * They are loaded on a background thread after startKoin returns, so they never block the first frame.
  */
-private val featureModules: List<LazyModule> = listOf(splashModule, authModule, onboardingModule)
+private val featureModules: List<LazyModule> = listOf(splashModule, authModule, onboardingModule, profileModule)
 
 /**
  * Sign-in: a debug account until Firebase is configured. The Android app's Firebase module, loaded after
@@ -58,7 +60,14 @@ fun initKoin(
     startKoin {
         platformDeclaration()
         modules(
-            listOf(commonModule(config), networkModule, databaseModule, dataStoreModule, authBindingModule(config)) +
+            listOf(
+                commonModule(config),
+                networkModule,
+                databaseModule,
+                dataStoreModule,
+                accountModule,
+                authBindingModule(config),
+            ) +
                 platformModules,
         )
         lazyModules(featureModules)

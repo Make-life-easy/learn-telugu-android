@@ -2,6 +2,7 @@ package com.learntelugu.features.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.learntelugu.core.account.AccountRepository
 import com.learntelugu.core.common.auth.AuthService
 import com.learntelugu.core.common.auth.SignInResult
 import com.learntelugu.core.common.result.AppError
@@ -20,16 +21,17 @@ import kotlinx.coroutines.launch
 enum class LoginDestination { Setup, Home }
 
 /**
- * Setup is shown only to new accounts. An existing account (e.g. after a reinstall) keeps its server
- * settings. Replace with the backend's setup-completed flag once it exists.
+ * The backend decides: Setup until the account has saved settings once. A reinstall or a second phone
+ * skips Setup, and someone who quit during Setup sees it again.
  */
-internal fun destinationAfterSignIn(setupDoneLocally: Boolean, isNewUser: Boolean): LoginDestination =
-    if (setupDoneLocally || !isNewUser) LoginDestination.Home else LoginDestination.Setup
+internal fun destinationAfterSignIn(setupCompleted: Boolean): LoginDestination =
+    if (setupCompleted) LoginDestination.Home else LoginDestination.Setup
 
 internal class LoginViewModel(
     private val auth: AuthService,
     private val api: SessionApi,
     private val settings: UserSettingsStore,
+    private val account: AccountRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(LoginUiState())
@@ -55,12 +57,11 @@ internal class LoginViewModel(
                     showError(session.error)
                 }
                 is AppResult.Success -> {
-                    settings.startSession(session.data.user.id)
-                    val destination = destinationAfterSignIn(settings.isSetupDone(), session.data.isNewUser)
-                    if (destination == LoginDestination.Home && !settings.isSetupDone()) {
-                        settings.completeSetup(session.data.user.toSettings())
-                    }
-                    _events.send(destination)
+                    val user = session.data.user
+                    settings.startSession(user.id)
+                    // Name and email, plus the server's settings when Setup was already done.
+                    account.applyServerUser(user)
+                    _events.send(destinationAfterSignIn(user.setupCompleted))
                 }
             }
         }

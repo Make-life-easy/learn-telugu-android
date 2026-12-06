@@ -32,6 +32,7 @@ core/database       Room KMP + bundled SQLite, generic CacheDao
 core/datastore      Preferences DataStore + typed AppPreferences
 core/designsystem   AppTheme (light/dark colors, Noto fonts), spacing, buttons, QuizOption, Coil ImageLoader, AppImage, Loading/Error/Empty views, PagingList
 core/ui             UiState, AppError.userMessage(), ObserveAsEvents, permissions (moko)
+core/account        Signed-in account: GET /v1/me, PUT /v1/settings, cached profile and settings, sign-out
 features/           Your feature modules
 ```
 

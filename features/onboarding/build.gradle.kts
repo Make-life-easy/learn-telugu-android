@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.datastore)
+            implementation(projects.core.account)
         }
     }
 }

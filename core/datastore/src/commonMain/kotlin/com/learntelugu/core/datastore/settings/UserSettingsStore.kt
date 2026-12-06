@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.learntelugu.core.datastore.AppPreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 
 /**
  * First-run state and the learner's settings, kept on the phone so the app can pick its start screen
@@ -33,11 +34,13 @@ class UserSettingsStore(private val prefs: AppPreferences) {
         prefs.observe(LANGUAGE_MODE, LearningSettings.Default.languageMode.name),
         prefs.observe(TELUGU_LEVEL, LearningSettings.Default.teluguLevel.name),
         prefs.observe(REMINDER_MINUTES, LearningSettings.Default.reminderTime.totalMinutes),
-    ) { language, level, minutes ->
+        prefs.observe(REMINDERS_ENABLED, LearningSettings.Default.remindersEnabled),
+    ) { language, level, minutes, reminders ->
         LearningSettings(
             languageMode = LanguageMode.entries.firstOrNull { it.name == language } ?: LanguageMode.Mixed,
             teluguLevel = TeluguLevel.entries.firstOrNull { it.name == level } ?: TeluguLevel.Zero,
             reminderTime = ReminderTime.fromMinutes(minutes),
+            remindersEnabled = reminders,
         )
     }
 
@@ -46,8 +49,24 @@ class UserSettingsStore(private val prefs: AppPreferences) {
         prefs.set(LANGUAGE_MODE, settings.languageMode.name)
         prefs.set(TELUGU_LEVEL, settings.teluguLevel.name)
         prefs.set(REMINDER_MINUTES, settings.reminderTime.totalMinutes)
+        prefs.set(REMINDERS_ENABLED, settings.remindersEnabled)
         prefs.set(SETUP_DONE, true)
     }
+
+    /** Name and email from the backend, cached so Profile shows them offline. */
+    val displayName: Flow<String> = prefs.observe(DISPLAY_NAME, "")
+    val email: Flow<String> = prefs.observe(EMAIL, "")
+
+    suspend fun setAccountInfo(displayName: String, email: String) {
+        prefs.set(DISPLAY_NAME, displayName)
+        prefs.set(EMAIL, email)
+    }
+
+    /** A phone preference, so it survives sign-out. */
+    val voiceSpeed: Flow<VoiceSpeed> = prefs.observe(VOICE_SPEED, VoiceSpeed.Normal.name)
+        .map { name -> VoiceSpeed.entries.firstOrNull { it.name == name } ?: VoiceSpeed.Normal }
+
+    suspend fun setVoiceSpeed(speed: VoiceSpeed) = prefs.set(VOICE_SPEED, speed.name)
 
     /** On sign-out: settings belong to the account. The Welcome screen stays seen. */
     suspend fun clearAccount() {
@@ -56,6 +75,9 @@ class UserSettingsStore(private val prefs: AppPreferences) {
         prefs.remove(LANGUAGE_MODE)
         prefs.remove(TELUGU_LEVEL)
         prefs.remove(REMINDER_MINUTES)
+        prefs.remove(REMINDERS_ENABLED)
+        prefs.remove(DISPLAY_NAME)
+        prefs.remove(EMAIL)
     }
 
     private companion object {
@@ -65,5 +87,9 @@ class UserSettingsStore(private val prefs: AppPreferences) {
         val LANGUAGE_MODE = stringPreferencesKey("language_mode")
         val TELUGU_LEVEL = stringPreferencesKey("telugu_level")
         val REMINDER_MINUTES = intPreferencesKey("reminder_minutes")
+        val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")
+        val DISPLAY_NAME = stringPreferencesKey("display_name")
+        val EMAIL = stringPreferencesKey("email")
+        val VOICE_SPEED = stringPreferencesKey("voice_speed")
     }
 }

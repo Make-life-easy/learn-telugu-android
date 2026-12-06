@@ -1,5 +1,7 @@
 package com.learntelugu.features.auth
 
+import com.learntelugu.core.account.AccountRepository
+import com.learntelugu.core.account.UserDto
 import com.learntelugu.core.common.auth.SignInResult
 import com.learntelugu.core.common.result.AppError
 import com.learntelugu.core.common.result.AppResult
@@ -18,6 +20,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoginViewModelTest {
@@ -32,12 +35,16 @@ class LoginViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun session(isNewUser: Boolean) =
-        SessionApi { AppResult.Success(SessionDto(UserDto(id = "u1"), isNewUser = isNewUser)) }
+    private val account = AccountRepository(UnusedAccountApi, settings, auth) { "Asia/Kolkata" }
+
+    private fun session(setupCompleted: Boolean) = SessionApi {
+        val user = UserDto(id = "u1", displayName = "Asha", email = "asha@example.com", setupCompleted = setupCompleted)
+        AppResult.Success(SessionDto(user, isNewUser = !setupCompleted))
+    }
 
     @Test
     fun backendFailureSignsOutOfGoogleAndShowsError() = runTest(dispatcher) {
-        val viewModel = LoginViewModel(auth, { AppResult.Failure(AppError.Network) }, settings)
+        val viewModel = LoginViewModel(auth, { AppResult.Failure(AppError.Network) }, settings, account)
         viewModel.onContinueWithGoogle()
         advanceUntilIdle()
 
@@ -48,8 +55,8 @@ class LoginViewModelTest {
     }
 
     @Test
-    fun newAccountSavesSessionAndGoesToSetup() = runTest(dispatcher) {
-        val viewModel = LoginViewModel(auth, session(isNewUser = true), settings)
+    fun setupNotCompletedSavesSessionAndGoesToSetup() = runTest(dispatcher) {
+        val viewModel = LoginViewModel(auth, session(setupCompleted = false), settings, account)
         viewModel.onContinueWithGoogle()
 
         assertEquals(LoginDestination.Setup, viewModel.events.first())
@@ -58,17 +65,19 @@ class LoginViewModelTest {
     }
 
     @Test
-    fun existingAccountGoesHome() = runTest(dispatcher) {
-        val viewModel = LoginViewModel(auth, session(isNewUser = false), settings)
+    fun setupCompletedGoesHomeWithServerSettingsAndName() = runTest(dispatcher) {
+        val viewModel = LoginViewModel(auth, session(setupCompleted = true), settings, account)
         viewModel.onContinueWithGoogle()
 
         assertEquals(LoginDestination.Home, viewModel.events.first())
+        assertTrue(settings.isSetupDone())
+        assertEquals("Asha", account.profile.first().displayName)
     }
 
     @Test
     fun cancellingThePickerIsNotAnError() = runTest(dispatcher) {
         auth.nextSignIn = SignInResult.Cancelled
-        val viewModel = LoginViewModel(auth, session(isNewUser = true), settings)
+        val viewModel = LoginViewModel(auth, session(setupCompleted = false), settings, account)
         viewModel.onContinueWithGoogle()
         advanceUntilIdle()
 
@@ -80,7 +89,7 @@ class LoginViewModelTest {
     fun alwaysShowsAccountPickerEvenWhenGoogleIsSignedIn() = runTest(dispatcher) {
         auth.signedIn = true
         auth.nextSignIn = SignInResult.Cancelled
-        val viewModel = LoginViewModel(auth, session(isNewUser = true), settings)
+        val viewModel = LoginViewModel(auth, session(setupCompleted = false), settings, account)
         viewModel.onContinueWithGoogle()
         advanceUntilIdle()
 
