@@ -13,6 +13,9 @@ import com.learntelugu.core.common.result.AppError
 import com.learntelugu.core.common.result.AppResult
 import com.learntelugu.core.datastore.AppPreferences
 import com.learntelugu.core.datastore.settings.UserSettingsStore
+import com.learntelugu.core.progress.ProgressDto
+import com.learntelugu.core.progress.ProgressRepository
+import com.learntelugu.core.progress.StreakDto
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -56,10 +59,16 @@ private class InMemoryDataStore : DataStore<Preferences> {
         transform(state.value).also { state.value = it }
 }
 
+internal fun sampleProgress(day: Int = 1, streak: Int = 0) =
+    ProgressDto(currentDay = day, level = 1, today = "2026-12-07", streak = StreakDto(current = streak), month = "2026-12")
+
+/** [progressDto] null makes the progress call fail, as when offline. */
 internal class TestAccount(
     val api: FakeAccountApi = FakeAccountApi(),
     val auth: FakeAuth = FakeAuth(),
+    progressDto: ProgressDto? = sampleProgress(),
 ) {
     val store = UserSettingsStore(AppPreferences(InMemoryDataStore()))
     val repository = AccountRepository(api, store, auth) { "Asia/Kolkata" }
+    val progress = ProgressRepository { progressDto?.let { AppResult.Success(it) } ?: AppResult.Failure(AppError.Network) }
 }

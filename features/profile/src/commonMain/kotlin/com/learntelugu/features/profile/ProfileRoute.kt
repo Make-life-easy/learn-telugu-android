@@ -41,6 +41,7 @@ fun NavGraphBuilder.profileScreen(onSignedOut: () -> Unit) {
 
         // Re-check on every return, e.g. after the user changes it in system settings.
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+            viewModel.refreshBadges()
             scope.launch { notificationsAllowed = permissions.isPermissionGranted(Permission.REMOTE_NOTIFICATION) }
         }
         ObserveAsEvents(viewModel.signedOut) { onSignedOut() }

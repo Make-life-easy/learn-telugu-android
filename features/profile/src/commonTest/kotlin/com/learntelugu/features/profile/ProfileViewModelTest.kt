@@ -33,7 +33,7 @@ class ProfileViewModelTest {
     @Test
     fun showsNameFromServer() = runTest(dispatcher) {
         val t = TestAccount()
-        val viewModel = ProfileViewModel(t.repository)
+        val viewModel = ProfileViewModel(t.repository, t.progress)
         backgroundScope.launch { viewModel.state.collect {} }
         advanceUntilIdle()
 
@@ -44,7 +44,7 @@ class ProfileViewModelTest {
     @Test
     fun savedChangeStays() = runTest(dispatcher) {
         val t = TestAccount()
-        val viewModel = ProfileViewModel(t.repository)
+        val viewModel = ProfileViewModel(t.repository, t.progress)
         backgroundScope.launch { viewModel.state.collect {} }
         advanceUntilIdle()
 
@@ -59,7 +59,7 @@ class ProfileViewModelTest {
     @Test
     fun failedSaveRevertsAndShowsMessage() = runTest(dispatcher) {
         val t = TestAccount()
-        val viewModel = ProfileViewModel(t.repository)
+        val viewModel = ProfileViewModel(t.repository, t.progress)
         backgroundScope.launch { viewModel.state.collect {} }
         advanceUntilIdle()
         t.api.failing = true
@@ -77,7 +77,7 @@ class ProfileViewModelTest {
     @Test
     fun voiceSpeedIsSavedOnThePhoneOnly() = runTest(dispatcher) {
         val t = TestAccount()
-        val viewModel = ProfileViewModel(t.repository)
+        val viewModel = ProfileViewModel(t.repository, t.progress)
         backgroundScope.launch { viewModel.state.collect {} }
 
         viewModel.onVoiceSpeedSelect(VoiceSpeed.Fast)
@@ -90,11 +90,36 @@ class ProfileViewModelTest {
     @Test
     fun signOutSignsOutAndReportsIt() = runTest(dispatcher) {
         val t = TestAccount()
-        val viewModel = ProfileViewModel(t.repository)
+        val viewModel = ProfileViewModel(t.repository, t.progress)
 
         viewModel.onSignOut()
         viewModel.signedOut.first()
 
         assertFalse(t.auth.signedIn)
+    }
+
+    @Test
+    fun badgesComeFromProgress() = runTest(dispatcher) {
+        val t = TestAccount(progressDto = sampleProgress(day = 8, streak = 6))
+        val viewModel = ProfileViewModel(t.repository, t.progress)
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.refreshBadges()
+        advanceUntilIdle()
+
+        assertEquals(Badges(level = 1, day = 8, streak = 6), viewModel.state.value.badges)
+    }
+
+    @Test
+    fun failedProgressHidesBadgesButKeepsSettings() = runTest(dispatcher) {
+        val t = TestAccount(progressDto = null)
+        val viewModel = ProfileViewModel(t.repository, t.progress)
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.refreshBadges()
+        advanceUntilIdle()
+
+        assertNull(viewModel.state.value.badges)
+        assertEquals("Asha", viewModel.state.value.displayName)
     }
 }

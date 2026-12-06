@@ -24,11 +24,13 @@ kotlin {
             implementation(projects.core.designsystem)
             implementation(projects.core.ui)
             implementation(projects.core.account)
+            implementation(projects.core.progress)
             // Feature modules: implementation(projects.features.home)
             implementation(projects.features.splash)
             implementation(projects.features.auth)
             implementation(projects.features.onboarding)
             implementation(projects.features.profile)
+            implementation(projects.features.progress)
 
             implementation(libs.koin.core)
             implementation(libs.koin.core.coroutines)

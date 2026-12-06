@@ -33,6 +33,7 @@ core/datastore      Preferences DataStore + typed AppPreferences
 core/designsystem   AppTheme (light/dark colors, Noto fonts), spacing, buttons, QuizOption, Coil ImageLoader, AppImage, Loading/Error/Empty views, PagingList
 core/ui             UiState, AppError.userMessage(), ObserveAsEvents, permissions (moko)
 core/account        Signed-in account: GET /v1/me, PUT /v1/settings, cached profile and settings, sign-out
+core/progress       GET /v1/progress: streak, words learned, average score, calendar days, words to revise
 features/           Your feature modules
 ```
 

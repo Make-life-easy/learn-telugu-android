@@ -18,6 +18,8 @@ import com.learntelugu.core.designsystem.component.BottomBarItem
 import com.learntelugu.core.designsystem.component.EmptyView
 import com.learntelugu.core.designsystem.icon.AppIcons
 import com.learntelugu.features.profile.ProfileRoute
+import com.learntelugu.features.progress.ProgressRoute
+import com.learntelugu.features.progress.progressScreen
 import com.learntelugu.features.profile.profileScreen
 import com.learntelugu.home.HomePlaceholderScreen
 import kotlin.reflect.KClass
@@ -26,7 +28,7 @@ private class Tab(val route: Any, val routeClass: KClass<*>, val item: BottomBar
 
 private val Tabs = listOf(
     Tab(HomeTab, HomeTab::class, BottomBarItem("Home") { AppIcons.Home }),
-    Tab(ProgressTab, ProgressTab::class, BottomBarItem("Progress") { AppIcons.Progress }),
+    Tab(ProgressRoute, ProgressRoute::class, BottomBarItem("Progress") { AppIcons.Progress }),
     Tab(TutorTab, TutorTab::class, BottomBarItem("Tutor") { AppIcons.Tutor }),
     Tab(ProfileRoute, ProfileRoute::class, BottomBarItem("Profile") { AppIcons.Person }),
 )
@@ -60,7 +62,7 @@ fun MainScreen(
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
             composable<HomeTab> { HomePlaceholderScreen() }
-            composable<ProgressTab> { EmptyView(title = "Progress", subtitle = "Coming soon") }
+            progressScreen()
             composable<TutorTab> { EmptyView(title = "AI tutor", subtitle = "Coming soon") }
             profileScreen(onSignedOut = onSignedOut)
         }

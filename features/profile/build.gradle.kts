@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.account)
+            implementation(projects.core.progress)
         }
     }
 }

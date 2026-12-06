@@ -36,6 +36,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,8 +52,7 @@ import com.learntelugu.core.designsystem.theme.AppTheme
 private enum class Editing { Language, Level, VoiceSpeed, Reminder }
 
 /**
- * Account and settings. The Level / Day / Streak badges from the design are left out until the backend
- * has a progress API, so the screen never shows made-up numbers.
+ * Account, progress badges and settings. Badges come from `GET /v1/progress` and are hidden until it loads.
  */
 @Composable
 fun ProfileScreen(
@@ -88,6 +88,7 @@ fun ProfileScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             AccountHeader(name = state.displayName, email = state.email)
+            state.badges?.let { BadgeRow(it) }
             SettingsCard(
                 state = state,
                 remindersOn = remindersOn,
@@ -124,6 +125,29 @@ fun ProfileScreen(
             dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text("Cancel") } },
         )
     }
+}
+
+/** "Level N", "Day N", and the streak chip only once there is a streak. */
+@Composable
+private fun BadgeRow(badges: Badges) {
+    val colors = MaterialTheme.colorScheme
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.sm)) {
+        Badge("Level ${badges.level}", colors.primaryContainer, colors.primary)
+        Badge("Day ${badges.day}", colors.primaryContainer, colors.primary)
+        if (badges.streak > 0) {
+            Badge("${badges.streak} day streak", colors.secondaryContainer, AppTheme.colors.streak)
+        }
+    }
+}
+
+@Composable
+private fun Badge(text: String, container: Color, content: Color) {
+    Text(
+        text = text,
+        modifier = Modifier.background(container, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.labelMedium,
+        color = content,
+    )
 }
 
 @Composable

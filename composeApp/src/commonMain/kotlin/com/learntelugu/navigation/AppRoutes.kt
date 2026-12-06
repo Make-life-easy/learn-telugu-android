@@ -11,12 +11,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object MainRoute
 
-// Tabs inside MainScreen. Profile's route comes from features/profile.
+// Tabs inside MainScreen. Progress and Profile routes come from their feature modules.
 @Serializable
 data object HomeTab
-
-@Serializable
-data object ProgressTab
 
 @Serializable
 data object TutorTab
