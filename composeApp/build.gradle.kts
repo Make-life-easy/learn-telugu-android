@@ -24,7 +24,9 @@ kotlin {
             implementation(projects.core.designsystem)
             implementation(projects.core.ui)
             // Feature modules: implementation(projects.features.home)
+            implementation(projects.features.splash)
             implementation(projects.features.auth)
+            implementation(projects.features.onboarding)
 
             implementation(libs.koin.core)
             implementation(libs.koin.core.coroutines)

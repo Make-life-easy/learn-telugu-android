@@ -44,4 +44,6 @@ include(":core:designsystem")
 include(":core:ui")
 
 // Feature modules go here, e.g. include(":features:home")
+include(":features:splash")
 include(":features:auth")
+include(":features:onboarding")
